@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <h1>Due for Service</h1>
+    <p class="muted">Vehicles overdue for their next service. Click a button to open WhatsApp with a pre-filled reminder.</p>
+  </section>
+
+  {% if due_list %}
+    <div class="cards">
+      {% for row in due_list %}
+        <div class="card">
+          <div class="card-head">
+            <h3>{{ row.brand }} {{ row.model }}</h3>
+            <span class="badge">DUE</span>
+          </div>
+          <p class="muted">
+            {{ row.name }} · {{ row.suburb or "—" }}<br>
+            Last service: {{ row.last_service_date }}<br>
+            Due since: {{ row.due_date }}
+          </p>
+          {% set msg = "Hi " ~ row.name ~ ", this is a friendly reminder that your " ~ row.brand ~ " " ~ row.model ~ " is due for its next service. Reply here to book a slot. — Nathi Mobile Auto Service" %}
+          <a class="btn btn-wa"
+             href="https://wa.me/{{ row.phone }}?text={{ msg|urlencode }}"
+             target="_blank"
+             onclick="fetch('/mark_sent/{{ row.id }}')">
+             Send WhatsApp Reminder
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <p>✅ Nobody is due for service right now.</p>
+      <p class="muted">Add customers or check back later.</p>
+    </div>
+  {% endif %}
+{% endblock %} 

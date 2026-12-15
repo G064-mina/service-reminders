@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <h1>All Customers</h1>
+    <p class="muted">Every vehicle on file.</p>
+  </section>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Customer</th><th>Phone</th><th>Vehicle</th>
+        <th>Last service</th><th>Interval</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.name }}<br><small class="muted">{{ r.suburb or "—" }}</small></td>
+          <td>{{ r.phone }}</td>
+          <td>{{ r.brand }} {{ r.model }} ({{ r.year or "—" }})</td>
+          <td>{{ r.last_service_date }}</td>
+          <td>{{ r.interval_months }} months</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
